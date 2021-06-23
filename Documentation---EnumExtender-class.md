@@ -4,6 +4,8 @@ Adds a declaration to an internal list. This will be applied the next time `Exte
 ## `static void ExtendEnumsAgain()`
 Processes declarations added by `AddDeclaration`. If the extension succeeds, all declarations added by `AddDeclaration` will be available by the end of this method. Do not call this method before EnumExtender's `OnLoad`. This method will never throw an exception, including if the extension fails (the exception is caught and logged).
 
+Avoid calling this excessively. Each time this is called, any enums that need extending _get duplicated_, which isn't particularly memory-efficient.
+
 ## `static T ConvertEnum<T>(Enum frm) where T : struct, IComparable, IConvertible, IFormattable`
 Do not call this method if `T` is not an enum type. If `frm` is not a defined value in its enum, a default for `T` returned by `GetDefault<T>` is used. Otherwise, `frm` is converted to a string, then interpreted as a `T`. If this fails, a default for `T` returned by `GetDefault<T>` is used.
 
